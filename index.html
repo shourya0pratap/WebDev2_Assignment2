@@ -3,62 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Async Weather Tracker | Lab 2</title>
+    <title>Weather Tracker - Lab Assignment</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <h1>Async Weather Tracker</h1>
+    <div class="main-wrapper">
+      <header>
+        <h1 class="title-text">Weather Monitoring System</h1>
+      </header>
 
-      <div class="dashboard">
-        <div class="panel">
-          <h2>Search City</h2>
-          <div class="search-area">
+      <div class="app-grid">
+        <section class="control-panel">
+          <h3>Location Search</h3>
+          <div class="input-group">
             <input
               type="text"
-              id="cityInput"
-              placeholder="Enter sector (e.g. Noida)..."
+              id="userInputCity"
+              placeholder="Search city (Noida, Delhi...)"
             />
-            <button onclick="fetchWeather()">Search</button>
+            <button id="triggerSearch">Scan</button>
           </div>
-          <h2 style="margin-top: 20px">Search History</h2>
-          <div id="history" class="history-list"></div>
-        </div>
+          <h3 class="history-label">Previous Logs</h3>
+          <div id="historyContainer" class="history-flex"></div>
+        </section>
 
-        <div class="panel">
-          <h2>Weather Info</h2>
-          <div class="stat-grid">
-            <div class="stat-item">
-              <span class="stat-label">LOCATION</span>
-              <span id="outCity">---</span>
+        <section class="display-panel">
+          <h3>Weather Info</h3>
+          <div class="metrics-container">
+            <div class="metric-row">
+              <span>City:</span><span id="res-city">---</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">TEMP</span>
-              <span id="outTemp">--°C</span>
+            <div class="metric-row">
+              <span>Temperature:</span><span id="res-temp">--°C</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">STATUS</span>
-              <span id="outDesc">---</span>
+            <div class="metric-row">
+              <span>Condition:</span><span id="res-cond">---</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">HUMIDITY</span>
-              <span id="outHum">--%</span>
+            <div class="metric-row">
+              <span>Humidity:</span><span id="res-hum">--%</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">WIND</span>
-              <span id="outWind">--m/s</span>
+            <div class="metric-row">
+              <span>Wind Speed:</span><span id="res-wind">--m/s</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="console-box" id="console">
-          <div style="color: #666; margin-bottom: 10px">
-            // JS Event Loop Execution Monitor Initialized...
+        <footer class="event-monitor">
+          <div id="runtime-console">
+            <p style="color: #555">// System standing by...</p>
           </div>
-        </div>
+        </footer>
       </div>
     </div>
-
     <script src="script.js"></script>
   </body>
 </html>
